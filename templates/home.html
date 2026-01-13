@@ -1,0 +1,108 @@
+cd ~/Desktop/restaurant_project
+
+cat > templates/home.html << 'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Главная - Система ресторанов</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #343a40 0%, #495057 100%); color: white; padding: 40px 0; text-align: center; }
+        .header h1 { margin: 0; font-size: 2.8em; }
+        .header p { margin: 15px 0 0; font-size: 1.2em; opacity: 0.9; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin: 50px 0; }
+        .stat-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); text-align: center; min-width: 200px; transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-number { font-size: 2.8em; font-weight: bold; color: #007bff; margin: 10px 0; }
+        .stat-label { color: #6c757d; font-size: 1.1em; font-weight: 500; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin: 50px 0; }
+        .feature-card { background: white; padding: 35px; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.08); transition: all 0.3s; border-left: 4px solid #007bff; }
+        .feature-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+        .feature-card h3 { color: #343a40; margin-top: 0; font-size: 1.5em; border-bottom: 2px solid #f8f9fa; padding-bottom: 10px; }
+        .feature-card p { color: #495057; line-height: 1.7; font-size: 1.05em; }
+        .btn { display: inline-block; padding: 12px 28px; background: #007bff; color: white; text-decoration: none; border-radius: 6px; font-weight: bold; transition: all 0.3s; border: none; cursor: pointer; font-size: 1em; }
+        .btn:hover { background: #0056b3; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,123,255,0.3); }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #545b62; }
+        .cta-section { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 60px 40px; border-radius: 15px; text-align: center; margin: 60px 0; }
+        .cta-section h2 { color: #343a40; margin-bottom: 20px; font-size: 2.2em; }
+        .cta-section p { color: #495057; max-width: 700px; margin: 0 auto 30px; font-size: 1.1em; line-height: 1.7; }
+        .footer { text-align: center; margin-top: 70px; padding: 30px; color: #6c757d; border-top: 1px solid #dee2e6; background: #f8f9fa; }
+        .footer p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>🍽️ Управление ресторанами</h1>
+            <p>Централизованная система для ресторанного бизнеса</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">{{ restaurant_count }}</div>
+                <div class="stat-label">Рестораны в системе</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ dish_count }}</div>
+                <div class="stat-label">Блюд в меню</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Готовность</div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>Рестораны и филиалы</h3>
+                <p>Управляйте сетью ресторанов: добавляйте новые локации, редактируйте информацию, загружайте логотипы и фотографии. Контролируйте все филиалы из единой панели.</p>
+                <a href="{% url 'restaurants:restaurant_list' %}" class="btn">Каталог ресторанов</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Меню и кухня</h3>
+                <p>Создавайте и обновляйте меню, добавляйте новые блюда с описаниями и ценами. Управляйте категориями, сезонными предложениями и специальными меню.</p>
+                <a href="/admin/restaurants/dish/" class="btn">Редактор меню</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Административный контроль</h3>
+                <p>Полный доступ к настройкам системы, управление пользователями, ролями и разрешениями. Мониторинг активности и аналитика работы.</p>
+                <a href="/admin/" class="btn btn-secondary">Панель управления</a>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>Добавьте ваш первый ресторан</h2>
+            <p>
+                Начните использовать все возможности системы. Добавьте информацию о вашем ресторане,
+                создайте первое меню и приступайте к работе. Интуитивный интерфейс и мощные инструменты
+                помогут эффективно управлять вашим бизнесом.
+            </p>
+            <div style="margin-top: 30px;">
+                <a href="{% url 'restaurants:restaurant_create' %}" class="btn" style="font-size: 1.1em; padding: 16px 35px;">
+                    🏨 Добавить новый ресторан
+                </a>
+            </div>
+            <div style="margin-top: 20px;">
+                <a href="{% url 'restaurants:restaurant_list' %}" class="btn btn-secondary" style="font-size: 1em; padding: 12px 25px;">
+                    📋 Просмотреть существующие
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p><strong>Система управления ресторанами</strong> &copy; {% now "Y" %}</p>
+            <p>Версия платформы 2.1 | Технологии: Django 6.0, PostgreSQL, Bootstrap 5</p>
+            <p style="font-size: 0.9em; margin-top: 15px; opacity: 0.8;">Для работы системы требуется авторизация</p>
+        </div>
+    </div>
+</body>
+</html>
+EOF

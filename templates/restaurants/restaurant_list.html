@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Рестораны</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .restaurant { border: 1px solid #ccc; padding: 15px; margin: 10px 0; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Список ресторанов</h1>
+    
+    {% if restaurants %}
+        {% for restaurant in restaurants %}
+        <div class="restaurant">
+            <h3>{{ restaurant.name }}</h3>
+            <p><strong>Адрес:</strong> {{ restaurant.address }}</p>
+            {% if restaurant.description %}
+            <p>{{ restaurant.description }}</p>
+            {% endif %}
+            <a href="{% url 'restaurants:restaurant_detail' restaurant.pk %}">Подробнее</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Нет ресторанов</p>
+    {% endif %}
+    
+    <p><a href="{% url 'restaurants:restaurant_create' %}">Добавить ресторан</a></p>
+    <p><a href="/">На главную</a></p>
+</body>
+</html>

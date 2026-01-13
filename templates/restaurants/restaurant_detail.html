@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Детали ресторана</title>
+</head>
+<body>
+    <h1>{{ restaurant.name }}</h1>
+    <p><strong>Адрес:</strong> {{ restaurant.address }}</p>
+    {% if restaurant.description %}<p>{{ restaurant.description }}</p>{% endif %}
+    
+    <p>
+        <a href="{% url 'restaurants:restaurant_update' restaurant.pk %}">Редактировать</a> | 
+        <a href="{% url 'restaurants:restaurant_delete' restaurant.pk %}">Удалить</a> | 
+        <a href="{% url 'restaurants:restaurant_list' %}">Назад к списку</a>
+    </p>
+</body>
+</html>

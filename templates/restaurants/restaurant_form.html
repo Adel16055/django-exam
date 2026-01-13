@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Форма ресторана</title>
+</head>
+<body>
+    <h1>{% if object %}Редактировать{% else %}Добавить{% endif %} ресторан</h1>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+    
+    <p><a href="{% url 'restaurants:restaurant_list' %}">Отмена</a></p>
+</body>
+</html>
